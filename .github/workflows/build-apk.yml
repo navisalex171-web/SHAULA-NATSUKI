@@ -38,19 +38,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Shaula project
-        run: unzip -o shaula-natsuki-mejorado.zip -d extracted
+        run: unzip -o shaula-natsuki-mejorado.zip -d extra
 
-      
-      - name: Fix Java compatibility
-        working-directory: extracted/shaula-ai
-        run: |
-          cat > fix-jvm.gradle <<'EOF'
-          allprojects {
-              tasks.withType(JavaCompile).configureEach {
-                  sourceCompatibility = '17'
-                  targetCompatibility = '17'
-
-                        - name: Configure JVM targets
+        - name: Configure JVM targets
         working-directory: extracted/shaula-ai
         run: |
           cat > fix-jvm.gradle <<'EOF'
