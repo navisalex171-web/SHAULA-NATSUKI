@@ -13,7 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,15 +39,17 @@ jobs:
       - name: Extract project
         run: unzip -o shaula-natsuki-mejorado.zip -d extracted
 
-            - name: Configure JVM targets
+      - name: Configure JVM targets
         working-directory: extracted/shaula-ai
         run: |
           cat > fix-jvm.gradle <<'EOF'
           allprojects {
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                  sourceCompatibility = '1.8'
+                  targetCompatibility = '1.8'
+              }
               tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-                  kotlinOptions {
-                      jvmTarget = '1.8'
-                  }
+                  kotlinOptions.jvmTarget = '1.8'
               }
           }
           EOF
