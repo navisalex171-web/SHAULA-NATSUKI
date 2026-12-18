@@ -1,20 +1,17 @@
 
 name: Build Shaula AI APK
-
 on:
   workflow_dispatch:
   push:
     branches:
       - main
-
 permissions:
   contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
-    steps:
+ steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
