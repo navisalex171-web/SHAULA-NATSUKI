@@ -49,11 +49,30 @@ jobs:
               tasks.withType(JavaCompile).configureEach {
                   sourceCompatibility = '17'
                   targetCompatibility = '17'
+
+                        - name: Configure JVM targets
+        working-directory: extracted/shaula-ai
+        run: |
+          cat > fix-jvm.gradle <<'EOF'
+          allprojects {
+              afterEvaluate {
+                  tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                      sourceCompatibility = '17'
+                      targetCompatibility = '17'
+                  }
+                  tasks.configureEach {
+                      if (name.toLowerCase().contains('compiledebugkotlin')) {
+                          kotlinOptions.jvmTarget = '17'
+                      }
+                  }
+              }
+          }
+          EOF
               }
           }
           EOF
 
-      - name: Build debug APK
+            - name: Build debug APK
         working-directory: extracted/shaula-ai
         run: gradle -I fix-jvm.gradle assembleDebug
 
